@@ -1,7 +1,68 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style id="pp-tema">
+/* ===== Padrão visual do Acervo Pediátrico =====
+   Camada leve: alinha tipografia, controles e detalhes.
+   NÃO força tema escuro — cada site mantém o seu fundo, para não criar texto invisível. */
+:root{
+  --pp-fg:#111; --pp-mut:#6b6b66; --pp-line:#d8d6cf; --pp-accent:#111;
+  --pp-mono:ui-monospace,Menlo,Consolas,monospace;
+  --pp-sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+}
+/* tipografia unificada */
+body,button,input,select,textarea{
+  font-family:var(--pp-sans) !important;
+}
+h1,h2,h3,h4,h5,h6{
+  font-family:var(--pp-sans) !important;
+  font-weight:800 !important;
+  letter-spacing:-.03em !important;
+  line-height:1.15 !important;
+}
+h1{letter-spacing:-.045em !important}
+code,kbd,samp,pre,.mono,.tag,[class*="badge"],[class*="eyebrow"]{
+  font-family:var(--pp-mono) !important;
+}
+/* controles com a mesma forma em todos */
+button,.btn,.botao{
+  font-family:var(--pp-sans) !important;
+  font-size:12.5px !important;
+  font-weight:700 !important;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  border-radius:0 !important;
+  min-height:42px;
+  padding:.62rem 1.05rem !important;
+  cursor:pointer;
+  transition:background .15s,color .15s,border-color .15s,transform .12s !important;
+}
+input,select,textarea{
+  font-family:var(--pp-sans) !important;
+  font-size:14.5px !important;
+  border-radius:0 !important;
+  min-height:42px;
+  padding:.62rem .8rem !important;
+}
+/* tabelas */
+table{border-collapse:collapse}
+th{
+  font-family:var(--pp-mono) !important;
+  font-size:10.5px !important;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-align:left;
+}
+td,th{padding:9px 11px !important}
+/* foco igual em tudo */
+:focus-visible{outline:2px solid currentColor !important;outline-offset:2px}
+/* imagens não estouram */
+img,svg,canvas,video{max-width:100%}
+/* respeita quem pediu menos animação */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none !important;animation:none !important}}
+}
+</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Painel diário e rastreável de atualizações documentais sobre medicamentos pediátricos no Brasil."><link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Catálogo Posológico Pediátrico — Atualizações Diárias</title>
   <style>
@@ -23,9 +84,18 @@
 <style id="pp-barra-voltar">
 #pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
 display:flex;align-items:center;gap:14px;padding:0 16px;
-background:#080808;border-bottom:1px solid #2a2a2a;
+background:#080808;border-bottom:1px solid #232323;
 font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
 -webkit-font-smoothing:antialiased;box-shadow:0 2px 18px rgba(0,0,0,.55)}
+#pp-voltar{display:inline-flex;align-items:center;gap:9px;
+background:#f4f4f2;color:#080808;border:0;cursor:pointer;
+font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+padding:0 26px;height:42px;white-space:nowrap;min-height:0;
+transition:background .15s,color .15s,transform .12s}
+#pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
+outline-offset:-1px;transform:translateX(-2px)}
+#pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
+#pp-barra .pp-sep{width:1px;height:22px;background:#2f2f2f;flex:0 0 auto}
 #pp-barra .pp-logo{display:flex;align-items:center;gap:8px;color:#f4f4f2;text-decoration:none;
 font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 #pp-barra .pp-logo i{width:20px;height:20px;border:1.5px solid #f4f4f2;border-radius:50%;
@@ -33,24 +103,12 @@ display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
 #pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
 letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis;max-width:34vw}
-#pp-voltar{display:inline-flex;align-items:center;gap:9px;
-background:#f4f4f2;color:#080808;border:0;cursor:pointer;
-font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-padding:0 26px;height:42px;white-space:nowrap;
-transition:background .15s,color .15s,transform .12s}
-#pp-barra .pp-sep{width:1px;height:22px;background:#2f2f2f;flex:0 0 auto}
-#pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
-outline-offset:-1px;transform:translateX(-2px)}
-#pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
-body{padding-top:60px!important}
-body>#pp-barra{padding-top:0!important}
 @media(max-width:600px){
  #pp-barra{height:54px;padding:0 10px;gap:10px}
  #pp-voltar{height:38px;padding:0 16px;font-size:11px}
  #pp-barra .pp-nome{max-width:26vw;font-size:9px}
- body{padding-top:54px!important}
 }
-@media print{#pp-barra{display:none!important}body{padding-top:0!important}}
+@media print{#pp-barra{display:none!important}}
 </style>
 <div id="pp-barra" role="navigation" aria-label="Voltar ao painel">
   <button id="pp-voltar" type="button" title="Voltar ao Painel Pediátrico">
@@ -75,7 +133,6 @@ function volta(){
   }
   window.location.href=PAINEL;
 }
-// garante que a barra não cubra o conteúdo (alguns motores ignoram padding no body)
 (function(){
   var b=document.getElementById("pp-barra");
   function ajusta(){
