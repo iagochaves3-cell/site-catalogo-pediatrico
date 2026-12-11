@@ -58,8 +58,7 @@ img,svg{max-width:100%}
 }
 </style>
 </head>
-<body>
-<style id="pp-barra-voltar">
+<body><style id="pp-barra-voltar">
 #pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
 display:flex;align-items:center;gap:14px;padding:0 16px;
 background:#080808;border-bottom:1px solid #2a2a2a;
@@ -81,55 +80,48 @@ transition:background .15s,color .15s,transform .12s}
 #pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
 outline-offset:-1px;transform:translateX(-2px)}
 #pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
-body{padding-top:60px!important}
-body>#pp-barra{padding-top:0!important}
-@media(max-width:600px){
- #pp-barra{height:54px;padding:0 10px;gap:10px}
+html{scroll-padding-top:70px}
+body{margin-top:60px!important}
+@media(max-width:600px){#pp-barra{height:54px;padding:0 10px;gap:10px}
  #pp-voltar{height:38px;padding:0 16px;font-size:11px}
  #pp-barra .pp-nome{max-width:26vw;font-size:9px}
- body{padding-top:54px!important}
-}
-@media print{#pp-barra{display:none!important}body{padding-top:0!important}}
+ body{margin-top:54px!important}}
+@media print{#pp-barra{display:none!important}body{margin-top:0!important}}
 </style>
-<div id="pp-barra" role="navigation" aria-label="Voltar ao painel">
-  <button id="pp-voltar" type="button" title="Voltar ao Painel Pediátrico">
-    <span aria-hidden="true">←</span> Voltar
-  </button>
-  <span class="pp-sep" aria-hidden="true"></span>
-  <a class="pp-logo" href="https://iagochaves3-cell.github.io/site-painel-pediatrico/"><i>PP</i>acervo pediátrico</a>
-  <span class="pp-nome">Catálogo Posológico</span>
-</div>
 <script>
 (function(){
 "use strict";
-var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
+var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/", NOME="Catalogo Posologico";
 function volta(){
-  try{
-    if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){
-      window.parent.PAINEL_VOLTAR(); return;
-    }
-  }catch(e){}
-  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){
-    history.back(); return;
-  }
+  try{ if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){window.parent.PAINEL_VOLTAR();return;} }catch(e){}
+  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){history.back();return;}
   window.location.href=PAINEL;
 }
-// garante que a barra não cubra o conteúdo (alguns motores ignoram padding no body)
-(function(){
-  var b=document.getElementById("pp-barra");
-  function ajusta(){
-    var h=b.offsetHeight||60;
-    document.body.style.setProperty("padding-top",h+"px","important");
-    document.body.style.setProperty("box-sizing","border-box","important");
-  }
-  ajusta();
-  window.addEventListener("resize",ajusta);
-  window.addEventListener("load",ajusta);
-})();
-document.getElementById("pp-voltar").addEventListener("click",volta);
+function monta(){
+  if(document.getElementById("pp-barra")) return true;
+  var b=document.createElement("div");
+  b.id="pp-barra"; b.setAttribute("role","navigation");
+  b.setAttribute("aria-label","Voltar ao painel");
+  b.innerHTML='<button id="pp-voltar" type="button" title="Voltar ao Painel Pediatrico">'+
+    '<span aria-hidden="true">\u2190</span> Voltar</button>'+
+    '<span class="pp-sep" aria-hidden="true"></span>'+
+    '<a class="pp-logo" href="'+PAINEL+'"><i>PP</i>acervo pediatrico</a>'+
+    '<span class="pp-nome">'+NOME+'</span>';
+  if(document.body) document.body.insertBefore(b, document.body.firstChild);
+  var bt=document.getElementById("pp-voltar");
+  if(bt) bt.addEventListener("click",volta);
+  return !!bt;
+}
+monta();
+var n=0, iv=setInterval(function(){
+  monta();
+  if(++n>40) clearInterval(iv);
+},500);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&!e.defaultPrevented) volta();
 });
+window.addEventListener("load",monta);
+setTimeout(monta,1500); setTimeout(monta,3000);
 })();
 </script>
 
