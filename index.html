@@ -18,7 +18,46 @@
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
   </style>
   <link rel="stylesheet" href="consulta.css">
-<link rel="stylesheet" href="theme-violet.css"><link rel="stylesheet" href="ecards.css"></head>
+<link rel="stylesheet" href="theme-violet.css"><link rel="stylesheet" href="ecards.css"><style id="pp-escuro">
+/* ===== tema escuro deste site — acento #a78bfa ===== */
+:root,html,body{
+  --pp-ac:#a78bfa; --pp-bg:#0e0b16; --pp-bg2:#1c1923; --pp-bg3:#26232d;
+  --pp-fg:#f2f1ee; --pp-mut:#737177; --pp-line:#2f2d36; --pp-line2:#434049;
+  /* herda a intenção do site: sobrescreve o que ele declara */
+  --bg:#0e0b16 !important; --background:#0e0b16 !important; --paper:#0e0b16 !important;
+  --base:#0e0b16 !important; --fundo:#0e0b16 !important; --body-bg:#0e0b16 !important;
+  --panel:#1c1923 !important; --surface:#1c1923 !important; --card:#1c1923 !important;
+  --bg2:#1c1923 !important; --bg-2:#1c1923 !important; --surface-2:#26232d !important;
+  --fg:#f2f1ee !important; --text:#f2f1ee !important; --ink:#f2f1ee !important;
+  --foreground:#f2f1ee !important; --cor-texto:#f2f1ee !important;
+  --muted:#737177 !important; --dim:#737177 !important; --sub:#737177 !important;
+  --hint:#737177 !important; --muted-foreground:#737177 !important;
+  --line:#2f2d36 !important; --border:#2f2d36 !important; --rule:#2f2d36 !important;
+  --borda:#2f2d36 !important; --divider:#2f2d36 !important;
+  --accent:#a78bfa !important; --primary:#a78bfa !important; --cor:#a78bfa !important;
+  --brand:#a78bfa !important; --destaque:#a78bfa !important;
+  color-scheme:dark !important;
+}
+/* camada de segurança: só o que ficou claro sem variável */
+html,body{background:#0e0b16 !important;color:#f2f1ee !important}
+body>header,body>nav,body>aside,nav.site,header.site{
+  background:#1c1923 !important;border-color:#2f2d36 !important;color:#f2f1ee !important}
+body>main,body>footer{background:#0e0b16 !important;color:#f2f1ee !important}
+table th{background:#26232d !important;color:#f2f1ee !important;border-color:#2f2d36 !important}
+table td{border-color:#2f2d36 !important}
+input,select,textarea{
+  background:#1c1923 !important;color:#f2f1ee !important;border:1px solid #434049 !important}
+input::placeholder,textarea::placeholder{color:#737177 !important}
+input:focus,select:focus,textarea:focus{border-color:#a78bfa !important}
+button:hover,.btn:hover{border-color:#a78bfa !important;color:#a78bfa !important}
+/* imagens e cores fixas muito claras: não deixar "estourar" no escuro */
+img,svg{max-width:100%}
+@media print{
+  :root,html,body{--bg:#fff !important;--fg:#000 !important;background:#fff !important;color:#000 !important}
+  body>header,body>nav,body>aside{background:#fff !important}
+}
+</style>
+</head>
 <body>
 <style id="pp-barra-voltar">
 #pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
@@ -42,11 +81,9 @@ display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
 #pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
 letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis;max-width:34vw}
-@media(max-width:640px){
- #pp-barra{height:54px;padding:0 10px;gap:10px}
+@media(max-width:640px){#pp-barra{height:54px;padding:0 10px;gap:10px}
  #pp-voltar{height:38px;padding:0 14px;font-size:10px;letter-spacing:.1em}
- #pp-barra .pp-nome{display:none}
-}
+ #pp-barra .pp-nome{display:none}}
 @media print{#pp-barra{display:none!important}}
 </style>
 <div id="pp-barra" role="navigation" aria-label="Retornar ao painel">
@@ -61,33 +98,23 @@ overflow:hidden;text-overflow:ellipsis;max-width:34vw}
 (function(){
 "use strict";
 var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
-function volta(){
-  try{
-    if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){
-      window.parent.PAINEL_VOLTAR(); return;
-    }
-  }catch(e){}
-  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){
-    history.back(); return;
-  }
+function volta(){{
+  try{{ if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){{
+    window.parent.PAINEL_VOLTAR(); return; }} }}catch(e){{}}
+  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){{
+    history.back(); return; }}
   window.location.href=PAINEL;
-}
-(function(){
-  var b=document.getElementById("pp-barra");
-  function ajusta(){
-    var h=b.offsetHeight||60;
+}}
+(function(){{ var b=document.getElementById("pp-barra");
+  function ajusta(){{ var h=b.offsetHeight||60;
     document.body.style.setProperty("padding-top",h+"px","important");
-    document.body.style.setProperty("box-sizing","border-box","important");
-  }
-  ajusta();
-  window.addEventListener("resize",ajusta);
-  window.addEventListener("load",ajusta);
-})();
+    document.body.style.setProperty("box-sizing","border-box","important"); }}
+  ajusta(); window.addEventListener("resize",ajusta); window.addEventListener("load",ajusta);
+}})();
 document.getElementById("pp-voltar").addEventListener("click",volta);
-document.addEventListener("keydown",function(e){
-  if(e.key==="Escape"&&!e.defaultPrevented) volta();
-});
-})();
+document.addEventListener("keydown",function(e){{
+  if(e.key==="Escape"&&!e.defaultPrevented) volta(); }});
+}})();
 </script>
 
 <header><div class="top"><div class="brand">Catálogo Posológico Pediátrico</div><span class="status">Revisão documental</span><button class="mobile" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#visao">Visão geral</a><a href="#escopo">Escopo</a><a href="#achados">Atualizações</a><a href="#historico">Histórico</a><a href="#consulta">Consulta</a><a href="#fontes">Fontes</a></nav></div></header>
