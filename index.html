@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="theme-violet.css"><link rel="stylesheet" href="ecards.css"></head>
 <body>
 <style id="pp-barra-voltar">
-#pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:56px;
+#pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:60px;
 display:flex;align-items:center;gap:14px;padding:0 16px;
 background:#080808;border-bottom:1px solid #2a2a2a;
 font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
@@ -30,32 +30,35 @@ font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
 font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
 #pp-barra .pp-logo i{width:20px;height:20px;border:1.5px solid #f4f4f2;border-radius:50%;
 display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
-#pp-barra .pp-nome{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
+#pp-barra .pp-nome{margin-left:auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
 letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
 overflow:hidden;text-overflow:ellipsis;max-width:34vw}
-#pp-voltar{margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+#pp-voltar{display:inline-flex;align-items:center;gap:9px;
 background:#f4f4f2;color:#080808;border:0;cursor:pointer;
 font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
-padding:0 22px;height:38px;white-space:nowrap;
+padding:0 26px;height:42px;white-space:nowrap;
 transition:background .15s,color .15s,transform .12s}
+#pp-barra .pp-sep{width:1px;height:22px;background:#2f2f2f;flex:0 0 auto}
 #pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
 outline-offset:-1px;transform:translateX(-2px)}
 #pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
-html{padding-top:56px!important;box-sizing:border-box}
+body{padding-top:60px!important}
+body>#pp-barra{padding-top:0!important}
 @media(max-width:600px){
- #pp-barra{height:52px;padding:0 10px;gap:8px}
- #pp-voltar{height:34px;padding:0 14px;font-size:11px}
+ #pp-barra{height:54px;padding:0 10px;gap:10px}
+ #pp-voltar{height:38px;padding:0 16px;font-size:11px}
  #pp-barra .pp-nome{max-width:26vw;font-size:9px}
- html{padding-top:52px!important}
+ body{padding-top:54px!important}
 }
-@media print{#pp-barra{display:none!important}html{padding-top:0!important}}
+@media print{#pp-barra{display:none!important}body{padding-top:0!important}}
 </style>
 <div id="pp-barra" role="navigation" aria-label="Voltar ao painel">
-  <a class="pp-logo" href="https://iagochaves3-cell.github.io/site-painel-pediatrico/"><i>PP</i>acervo pediátrico</a>
-  <span class="pp-nome">Catálogo Posológico</span>
   <button id="pp-voltar" type="button" title="Voltar ao Painel Pediátrico">
     <span aria-hidden="true">←</span> Voltar
   </button>
+  <span class="pp-sep" aria-hidden="true"></span>
+  <a class="pp-logo" href="https://iagochaves3-cell.github.io/site-painel-pediatrico/"><i>PP</i>acervo pediátrico</a>
+  <span class="pp-nome">Catálogo Posológico</span>
 </div>
 <script>
 (function(){
@@ -72,6 +75,18 @@ function volta(){
   }
   window.location.href=PAINEL;
 }
+// garante que a barra não cubra o conteúdo (alguns motores ignoram padding no body)
+(function(){
+  var b=document.getElementById("pp-barra");
+  function ajusta(){
+    var h=b.offsetHeight||60;
+    document.body.style.setProperty("padding-top",h+"px","important");
+    document.body.style.setProperty("box-sizing","border-box","important");
+  }
+  ajusta();
+  window.addEventListener("resize",ajusta);
+  window.addEventListener("load",ajusta);
+})();
 document.getElementById("pp-voltar").addEventListener("click",volta);
 document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&!e.defaultPrevented) volta();
