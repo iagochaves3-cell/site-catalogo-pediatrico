@@ -1,6 +1,59 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
+<style id="pp-tema">
+/* ===== camada visual unica do acervo pediatrico ===== */
+:root{
+  --pp-font:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif;
+  --pp-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --pp-ctl-h:44px; --pp-rad:8px;
+}
+html,body,button,input,select,textarea,table,th,td,h1,h2,h3,h4,h5,p,li,span,label,a,div{
+  font-family:var(--pp-font) !important;
+}
+body{ -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility; }
+code,pre,kbd,samp,.mono,[class*="mono"]{ font-family:var(--pp-mono) !important; }
+
+/* escala tipografica coerente */
+h1{ letter-spacing:-.025em; line-height:1.12; }
+h2{ letter-spacing:-.018em; line-height:1.2; }
+h3,h4{ letter-spacing:-.01em; line-height:1.28; }
+p,li,dd,dt,td,th{ line-height:1.55; }
+
+/* controles com a mesma altura e o mesmo foco */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),
+select,textarea{
+  min-height:var(--pp-ctl-h) !important;
+  border-radius:var(--pp-rad) !important;
+  font-size:max(14px, 1em) !important;
+  transition:border-color .15s, box-shadow .15s;
+}
+input:focus-visible,select:focus-visible,textarea:focus-visible,
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{
+  outline:2px solid currentColor !important;
+  outline-offset:2px !important;
+}
+button{ transition:filter .15s, opacity .15s; }
+button:not(:disabled):hover{ filter:brightness(1.12); }
+button:disabled{ opacity:.5; cursor:not-allowed; }
+
+/* tabelas legiveis e alinhadas */
+table{ border-collapse:collapse; }
+th{ text-align:left; font-weight:700; }
+th,td{ padding:8px 10px; vertical-align:top; }
+
+/* impressao limpa em todos os sites */
+@media print{
+  #pp-barra, .pp-no-print, nav[role=tablist]{ display:none !important; }
+  body{ margin-top:0 !important; background:#fff !important; color:#000 !important; }
+  a[href]:after{ content:"" !important; }
+  table{ page-break-inside:auto; }
+  tr{ page-break-inside:avoid; }
+}
+
+/* nao quebrar layout de terceiros: nada de !important em largura/altura */
+</style>
+
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Painel diário e rastreável de atualizações documentais sobre medicamentos pediátricos no Brasil."><link rel="icon" href="favicon.svg" type="image/svg+xml">
   <title>Catálogo Posológico Pediátrico — Atualizações Diárias</title>
