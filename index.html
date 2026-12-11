@@ -88,13 +88,17 @@ body{margin-top:60px!important}
  body{margin-top:54px!important}}
 @media print{#pp-barra{display:none!important}body{margin-top:0!important}}
 
+
+
 /* ===== pp-tema: camada visual do acervo pediatrico ===== */
 html{ -webkit-font-smoothing:antialiased }
 body{ text-rendering:optimizeLegibility }
+/* controles: so normaliza altura quando o site nao define um sistema proprio.
+   min-height e MINIMO: nunca reduz um controle ja desenhado maior. */
+/* controles: herdam a altura que o site desenhou.
+   So aplicamos um minimo de toque quando o campo nao tem altura propria. */
 button,input,select,textarea{
   font-family:"Helvetica Neue",Helvetica,Arial,system-ui,-apple-system,sans-serif !important;
-  min-height:42px !important;
-  border-radius:8px !important;
 }
 input:focus-visible,select:focus-visible,textarea:focus-visible,
 button:focus-visible,a:focus-visible{ outline:2px solid currentColor !important; outline-offset:2px !important }
