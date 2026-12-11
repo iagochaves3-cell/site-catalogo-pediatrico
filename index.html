@@ -20,6 +20,65 @@
   <link rel="stylesheet" href="consulta.css">
 <link rel="stylesheet" href="theme-violet.css"><link rel="stylesheet" href="ecards.css"></head>
 <body>
+<style id="pp-barra-voltar">
+#pp-barra{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:56px;
+display:flex;align-items:center;gap:14px;padding:0 16px;
+background:#080808;border-bottom:1px solid #2a2a2a;
+font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+-webkit-font-smoothing:antialiased;box-shadow:0 2px 18px rgba(0,0,0,.55)}
+#pp-barra .pp-logo{display:flex;align-items:center;gap:8px;color:#f4f4f2;text-decoration:none;
+font-size:13px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+#pp-barra .pp-logo i{width:20px;height:20px;border:1.5px solid #f4f4f2;border-radius:50%;
+display:grid;place-items:center;font-style:normal;font-size:8px;font-weight:700}
+#pp-barra .pp-nome{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:10px;
+letter-spacing:.18em;text-transform:uppercase;color:#8a8a86;white-space:nowrap;
+overflow:hidden;text-overflow:ellipsis;max-width:34vw}
+#pp-voltar{margin-left:auto;display:inline-flex;align-items:center;gap:9px;
+background:#f4f4f2;color:#080808;border:0;cursor:pointer;
+font-family:inherit;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+padding:0 22px;height:38px;white-space:nowrap;
+transition:background .15s,color .15s,transform .12s}
+#pp-voltar:hover{background:#080808;color:#f4f4f2;outline:1px solid #f4f4f2;
+outline-offset:-1px;transform:translateX(-2px)}
+#pp-voltar span{font-size:15px;line-height:1;letter-spacing:0}
+html{padding-top:56px!important;box-sizing:border-box}
+@media(max-width:600px){
+ #pp-barra{height:52px;padding:0 10px;gap:8px}
+ #pp-voltar{height:34px;padding:0 14px;font-size:11px}
+ #pp-barra .pp-nome{max-width:26vw;font-size:9px}
+ html{padding-top:52px!important}
+}
+@media print{#pp-barra{display:none!important}html{padding-top:0!important}}
+</style>
+<div id="pp-barra" role="navigation" aria-label="Voltar ao painel">
+  <a class="pp-logo" href="https://iagochaves3-cell.github.io/site-painel-pediatrico/"><i>PP</i>acervo pediátrico</a>
+  <span class="pp-nome">Catálogo Posológico</span>
+  <button id="pp-voltar" type="button" title="Voltar ao Painel Pediátrico">
+    <span aria-hidden="true">←</span> Voltar
+  </button>
+</div>
+<script>
+(function(){
+"use strict";
+var PAINEL="https://iagochaves3-cell.github.io/site-painel-pediatrico/";
+function volta(){
+  try{
+    if(window.parent&&window.parent!==window&&window.parent.PAINEL_VOLTAR){
+      window.parent.PAINEL_VOLTAR(); return;
+    }
+  }catch(e){}
+  if(document.referrer&&document.referrer.indexOf("site-painel-pediatrico")>=0){
+    history.back(); return;
+  }
+  window.location.href=PAINEL;
+}
+document.getElementById("pp-voltar").addEventListener("click",volta);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&!e.defaultPrevented) volta();
+});
+})();
+</script>
+
 <header><div class="top"><div class="brand">Catálogo Posológico Pediátrico</div><span class="status">Revisão documental</span><button class="mobile" aria-expanded="false" aria-controls="nav">Menu</button><nav id="nav"><a href="#visao">Visão geral</a><a href="#escopo">Escopo</a><a href="#achados">Atualizações</a><a href="#historico">Histórico</a><a href="#consulta">Consulta</a><a href="#fontes">Fontes</a></nav></div></header>
 <div class="hero" id="visao"><div class="hero-inner"><div class="eyebrow">Revisão documental diária · Pediatria</div><h1>O que mudou na pediatria hoje?</h1></div></div>
 <main>
