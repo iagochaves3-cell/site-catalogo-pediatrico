@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "generatedAt": "2026-10-24T03:00:00Z",
-  "canonicalHash": "62bbac5cd0df101263c09b058e4c77bc29dc838dc5f52caac0902170cede99f7",
-  "bundleHash": "20a682e82d457e86bb751175f8f7058af0a1e50957325f6395be4262053ec858",
+  "canonicalHash": "764270a4b50a04a7f044156d2ee29dd68d9637d57d73422bb0b4b33081470e64",
+  "bundleHash": "2a64e23030b5d716f7e23e9c2a3e1aafdf42ec7ead950ba77ef3d847c5a29855",
   "destination": {
     "projectId": "appgprj_6aa926f0a4f8819192cb1fbe46524523",
     "title": "Atualizações em Pediatria",
