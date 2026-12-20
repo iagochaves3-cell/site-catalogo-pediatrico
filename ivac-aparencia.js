@@ -331,9 +331,11 @@ ${extras(r)}
     host.setAttribute("data-ivac-manter","");
     const alvo = document.querySelector("[data-ivac-aparencia-slot]");
     if (alvo) alvo.append(host); else document.body.prepend(host);
+    const ppBarra = document.getElementById("pp-barra");
+    if (ppBarra && !alvo) { const fundoBarra = Math.round(ppBarra.getBoundingClientRect().bottom); if (fundoBarra > 0 && fundoBarra < 200) host.style.setProperty("inset-block-start", (fundoBarra + 6) + "px"); }
     sombraDom = host.attachShadow({ mode: "open" });
     sombraDom.innerHTML = `<style>
-:host{all:initial;position:fixed;inset-block-start:6px;inset-inline-end:6px;z-index:2147483000;font:600 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif}
+:host{all:initial;position:fixed;inset-block-start:6px;inset-inline-end:6px;z-index:2147483646;font:600 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif}
 .barra{display:inline-flex;gap:2px;padding:2px;border-radius:999px;background:rgba(20,32,43,.55);color:#fff;opacity:.38;transition:opacity .2s;backdrop-filter:blur(4px)}
 :host(:hover) .barra,.barra:focus-within,:host([aberto]) .barra{opacity:1}
 @media (hover:none){.barra{opacity:.5}}
