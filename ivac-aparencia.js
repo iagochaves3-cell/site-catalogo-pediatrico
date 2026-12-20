@@ -331,8 +331,24 @@ ${extras(r)}
     host.setAttribute("data-ivac-manter","");
     const alvo = document.querySelector("[data-ivac-aparencia-slot]");
     if (alvo) alvo.append(host); else document.body.prepend(host);
-    const ppBarra = document.getElementById("pp-barra");
-    if (ppBarra && !alvo) { const fundoBarra = Math.round(ppBarra.getBoundingClientRect().bottom); if (fundoBarra > 0 && fundoBarra < 200) host.style.setProperty("inset-block-start", (fundoBarra + 6) + "px"); }
+    if (!alvo) {
+      // Sites do acervo com a barra fixa "Voltar" (#pp-barra): os botões ficam dentro da barra, à direita,
+      // e a barra ganha espaço à direita para nada dela ficar por baixo dos botões.
+      const encaixa = () => {
+        const barra = document.getElementById("pp-barra");
+        if (!barra || !host) return;
+        const rb = barra.getBoundingClientRect(), rh = host.getBoundingClientRect();
+        if (!rb.height || rb.height > 200 || !rh.width) return;
+        host.style.setProperty("inset-block-start", Math.max(0, Math.round(rb.top + (rb.height - rh.height) / 2)) + "px");
+        host.style.setProperty("inset-inline-end", "10px");
+        let st = document.getElementById("ivac-encaixe-pp-barra");
+        if (!st) { st = document.createElement("style"); st.id = "ivac-encaixe-pp-barra"; document.head.append(st); }
+        const css = "#pp-barra{padding-inline-end:" + Math.ceil(rh.width + 20) + "px !important}#pp-barra .pp-logo,#pp-barra .pp-nome{min-width:0;overflow:hidden}";
+        if (st.textContent !== css) st.textContent = css;
+      };
+      encaixa(); setTimeout(encaixa, 400); setTimeout(encaixa, 1500);
+      addEventListener("load", encaixa); addEventListener("resize", encaixa);
+    }
     sombraDom = host.attachShadow({ mode: "open" });
     sombraDom.innerHTML = `<style>
 :host{all:initial;position:fixed;inset-block-start:6px;inset-inline-end:6px;z-index:2147483646;font:600 12px/1 system-ui,-apple-system,'Segoe UI',sans-serif}
