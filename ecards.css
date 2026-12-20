@@ -9,4 +9,4 @@
 .pharm-ecard .ecard-footer p{font-size:1rem;margin-top:8px}
 .pharm-ecard img{display:block;width:100%;max-width:100%;height:auto}
 @media(max-width:760px){.pharm-ecard .ecard-grid{grid-template-columns:minmax(0,1fr);gap:18px}.pharm-ecard{padding:16px}.pharm-ecard .ecard-date{font-size:1rem}}
-@media print{.pharm-ecard{break-inside:avoid;background:#fff;color:#111}.pharm-ecard h4,.card .pharm-ecard p,.pharm-ecard .ecard-footer{color:#111}}
+@media print{.pharm-ecard{break-inside:avoid;background:var(--ivac-superficie,#ffffff);color:var(--ivac-texto,#111111)}.pharm-ecard h4,.card .pharm-ecard p,.pharm-ecard .ecard-footer{color:var(--ivac-texto,#111111)}}

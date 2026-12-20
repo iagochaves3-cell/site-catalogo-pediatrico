@@ -1,10 +1,10 @@
-#consulta{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:16px;background:#fff;padding:24px}
+#consulta{border:1px solid var(--line);border-top:4px solid var(--teal);border-radius:16px;background:var(--ivac-superficie,#ffffff);padding:24px}
 #consulta .consulta-intro{color:var(--muted);line-height:1.6;max-width:850px;font-size:14px}
 #consulta .consulta-form{display:grid;grid-template-columns:minmax(0,1fr) 170px auto;align-items:end;gap:12px;margin:20px 0 16px}
 #consulta .consulta-form input{width:100%;min-width:0}
 #consulta .consulta-shortcuts{display:flex;flex-wrap:wrap;gap:8px}
-#consulta .consulta-shortcuts button{font-size:12px;border:1px solid var(--line);border-radius:8px;background:#f2f8ff;padding:9px 11px;color:var(--navy);text-align:left;cursor:pointer}
-#consulta .consulta-shortcuts button:hover{background:#e0f1ff;border-color:#5d97c5}
+#consulta .consulta-shortcuts button{font-size:12px;border:1px solid var(--line);border-radius:8px;background:var(--ivac-bg,#f2f8ff);padding:9px 11px;color:var(--navy);text-align:left;cursor:pointer}
+#consulta .consulta-shortcuts button:hover{background:var(--ivac-bg,#e0f1ff);border-color:#5d97c5}
 #consulta .consulta-output{margin-top:22px;line-height:1.65;overflow-wrap:anywhere}
 #consulta .consulta-output:empty{display:none}
 #consulta .consulta-dates{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
@@ -18,7 +18,7 @@
 #consulta .consulta-table-wrap{overflow-x:auto}
 #consulta table{width:100%;border-collapse:collapse;font-size:13px}
 #consulta th,#consulta td{border:1px solid var(--line);text-align:left;vertical-align:top;padding:10px;min-width:140px}
-#consulta th{background:#edf4fa}
+#consulta th{background:var(--ivac-bg,#edf4fa)}
 #consulta .consulta-document{display:inline-block;font-size:12px;margin-top:16px;color:var(--blue)}
 @media(max-width:760px){#consulta{padding:18px}#consulta .consulta-form{grid-template-columns:1fr}#consulta .consulta-shortcuts{max-height:220px;overflow:auto}#consulta .consulta-shortcuts button{width:100%}}
 
